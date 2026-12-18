@@ -1,0 +1,73 @@
+name: "TwinEthos AI Law Check"
+description: "Which AI laws, standards and guardrails apply to your app's AI features: cited rules, dates, guards."
+author: "FloatingKey LLC"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  api-key:
+    description: "A TwinEthos API key, from the repository secret `TWINETHOS_API_KEY`. To get one, sign in with GitHub at https://api.twinethos.com/account and create a key."
+    required: true
+  patterns:
+    description: "The app's AI integration patterns, comma- or newline-separated: chat, rag, agentic, decision_pipeline, content_generation, classification, recommendation, embeddings. Leave empty for every rule for the jurisdictions."
+    required: false
+    default: ""
+  jurisdictions:
+    description: "Where the app's users are: ISO codes such as US, US-CA, EU, DE, GB, comma-separated."
+    required: false
+    default: "US"
+  sectors:
+    description: "The app's sectors (healthcare, employment, lending, insurance, housing, education, government and so on), comma-separated. Left empty, rules for any sector are listed and the sector-only rules counted; \"all\" lists every sector."
+    required: false
+    default: ""
+  conditions:
+    description: "Only these controls (cond.* ids from an earlier summary), comma-separated."
+    required: false
+    default: ""
+  fail-on:
+    description: "none (the default): the step never fails on what applies. in-force: the step fails when a control with binding law in force applies (a prompt to review it, not a finding of non-compliance)."
+    required: false
+    default: "none"
+  sarif:
+    description: "true to also write a SARIF 2.1.0 file for github/codeql-action/upload-sarif."
+    required: false
+    default: "false"
+  sarif-file:
+    description: "Where to write the SARIF file, relative to the workspace (a path that leads outside the workspace is refused)."
+    required: false
+    default: "twinethos.sarif"
+  server-url:
+    description: "The TwinEthos MCP server. Leave the default; for testing only. Only an https:// address on twinethos.com or one of its subdomains is accepted (http:// only for localhost, 127.0.0.1 and [::1]), and no redirect is followed, so the API key goes nowhere else."
+    required: false
+    default: "https://api.twinethos.com/mcp"
+outputs:
+  controls:
+    description: "How many controls (one guard each) apply."
+    value: ${{ steps.check.outputs.controls }}
+  in-force:
+    description: "How many of them have binding law in force in the jurisdictions asked for."
+    value: ${{ steps.check.outputs.in-force }}
+  data-as-of:
+    description: "The date of the TwinEthos data the answer came from (YYYY-MM-DD)."
+    value: ${{ steps.check.outputs.data-as-of }}
+  sarif-file:
+    description: "The SARIF file written, when sarif is true."
+    value: ${{ steps.check.outputs.sarif-file }}
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_API_KEY: ${{ inputs.api-key }}
+        INPUT_PATTERNS: ${{ inputs.patterns }}
+        INPUT_JURISDICTIONS: ${{ inputs.jurisdictions }}
+        INPUT_SECTORS: ${{ inputs.sectors }}
+        INPUT_CONDITIONS: ${{ inputs.conditions }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF: ${{ inputs.sarif }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_SERVER_URL: ${{ inputs.server-url }}
+      run: |
+        if command -v python3 >/dev/null 2>&1; then PY=python3; else PY=python; fi
+        "$PY" "$GITHUB_ACTION_PATH/twinethos_check.py"
