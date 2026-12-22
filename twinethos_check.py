@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 
 # --- generated constants (tools/generate_github_action.py writes these from the TwinEthos sources) ---
-ACTION_VERSION = "1.1.0"
+ACTION_VERSION = "1.1.2"
 DEFAULT_SERVER_URL = "https://api.twinethos.com/mcp"
 SITE = "https://www.twinethos.com"
 CLIENT_NAME = "twinethos-github-action"

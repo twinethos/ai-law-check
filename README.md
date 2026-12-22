@@ -1,10 +1,6 @@
 # TwinEthos AI Law Check
 
-For building: sign in with GitHub, review your app's AI features against AI law, with guards to add.
-
-TwinEthos MCP provides your coding agent with technology signals related to AI laws, what rules apply and the suggested guards your code should have. You can use TwinEthos tools during design, code development, QA tests or code level audits.
-
-TwinEthos MCP serves the context data layer, read-only: the same question gets the same rules from the same data. They return what to look for in code: file globs, SDK calls, data flows, settings and missing artifacts. TwinEthos never receives your code.
+For chat and building: sign in with GitHub, ask which AI laws apply, review your app, guards to add.
 
 This action asks the hosted TwinEthos MCP server (`https://api.twinethos.com/mcp`) which controls apply to the AI integration patterns
 and markets your workflow names, and writes them to the job summary: the controls ranked as TwinEthos's build plan
@@ -62,6 +58,12 @@ of non-compliance). To see the rules in code scanning as well, add `sarif: true`
 
 Each SARIF result is one rule: its id, its lane (binding law in force is a warning, every other lane a note) and
 citation, and the guard to build. Results point at the workflow file, since the action reads no code.
+
+## How it works
+
+TwinEthos MCP provides your coding agent with technology signals related to AI laws, what rules apply and the suggested guards your code should have. You can use TwinEthos tools during design, code development, QA tests or code level audits.
+
+TwinEthos MCP serves the context data layer, read-only: the same question gets the same rules from the same data. They return what to look for in code: file globs, SDK calls, data flows, settings and missing artifacts. TwinEthos never receives your code.
 
 ## Choosing the patterns
 
