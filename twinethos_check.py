@@ -31,12 +31,12 @@ import urllib.parse
 import urllib.request
 
 # --- generated constants (tools/generate_github_action.py writes these from the TwinEthos sources) ---
-ACTION_VERSION = "1.1.2"
+ACTION_VERSION = "1.1.3"
 DEFAULT_SERVER_URL = "https://api.twinethos.com/mcp"
 SITE = "https://www.twinethos.com"
 CLIENT_NAME = "twinethos-github-action"
 KEY_HELP = "https://api.twinethos.com/account"
-NOTICE = "Informational data only — not legal advice. Rules are not reviewed by a lawyer one by one (the terms and this notice cover the data); recommended guardrails (tier recommended_guardrail) are TwinEthos's opinion, not law. Detection findings are evidence, not legal conclusions."
+NOTICE = "Informational data only — not legal advice. Rules are not reviewed by a lawyer one by one (the terms and this notice cover the data); recommended guardrails (tier recommended_guardrail) are TwinEthos's opinion, not law. Detection findings are evidence, not legal conclusions. Terms: https://www.twinethos.com/terms/"
 # --- end of generated constants ---
 
 PROTOCOL_VERSION = "2025-06-18"

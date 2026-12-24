@@ -113,7 +113,7 @@ large check (no patterns, many markets) makes more calls: narrow it with `patter
 
 ## Not legal advice
 
-Informational data only — not legal advice. Rules are not reviewed by a lawyer one by one (the terms and this notice cover the data); recommended guardrails (tier recommended_guardrail) are TwinEthos's opinion, not law. Detection findings are evidence, not legal conclusions.
+Informational data only — not legal advice. Rules are not reviewed by a lawyer one by one (the terms and this notice cover the data); recommended guardrails (tier recommended_guardrail) are TwinEthos's opinion, not law. Detection findings are evidence, not legal conclusions. Terms: https://www.twinethos.com/terms/
 
 © FloatingKey LLC. The files in this repository (the action's metadata, script and README) are under the MIT
 licence (`LICENSE`); the TwinEthos server and data it connects to are not covered, and are provided under the
